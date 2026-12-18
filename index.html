@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Lotus Drift — Thuyền sen trôi</title>
+    <meta
+      name="description"
+      content="Mini game web: lái thuyền sen hứng cánh hoa, né đá ngầm. Chơi bằng phím mũi tên/WASD hoặc kéo chuột/cảm ứng."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%AA%B7%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <main class="wrap">
+      <header>
+        <h1>🪷 Lotus Drift</h1>
+        <p class="tagline">Lái thuyền sen hứng cánh hoa, né đá ngầm. Càng hứng liên tục, combo càng cao.</p>
+      </header>
+
+      <section class="stage" aria-label="Khu vực chơi">
+        <canvas id="game" width="480" height="640"></canvas>
+
+        <div class="hud" aria-live="polite">
+          <span>Điểm <strong id="score">0</strong></span>
+          <span>Combo <strong id="combo">×1</strong></span>
+          <span>Cấp <strong id="level">1</strong></span>
+          <span id="lives" aria-label="Số mạng còn lại">🪷🪷🪷</span>
+        </div>
+
+        <div class="overlay" id="overlay">
+          <h2 id="overlay-title">Sẵn sàng chưa?</h2>
+          <p id="overlay-text">
+            Phím mũi tên / WASD hoặc kéo chuột, chạm vuốt để lái thuyền.<br />
+            Cánh hoa vàng đáng giá gấp 5. Va đá 3 lần là chìm thuyền.
+          </p>
+          <button id="start-btn" type="button">Bắt đầu</button>
+        </div>
+      </section>
+
+      <div class="controls">
+        <button id="pause-btn" type="button" disabled>Tạm dừng (Space)</button>
+        <span class="best">Kỷ lục: <strong id="best">0</strong></span>
+      </div>
+
+      <footer>
+        <p>
+          Logic game thuần JavaScript, có test tự động — xem
+          <a href="https://github.com/LyLyTM/lotus-drift">mã nguồn trên GitHub</a>.
+        </p>
+      </footer>
+    </main>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
